@@ -6,6 +6,16 @@ using GolBet.Services.Interfaces;
 using GolBet.Services.Mapping;
 using Microsoft.EntityFrameworkCore;
 
+using System.Globalization;
+
+
+
+var culture = new CultureInfo("es-CO");
+
+CultureInfo.DefaultThreadCurrentCulture = culture;
+
+CultureInfo.DefaultThreadCurrentUICulture = culture;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -34,7 +44,7 @@ builder.Services.AddScoped<IMatchRepository, MatchRepository>();
 
 builder.Services.AddAutoMapper(typeof(MappingProfile));
 
-
+builder.Services.AddScoped<ITeamService, TeamService>();
 
 // Business services 
 

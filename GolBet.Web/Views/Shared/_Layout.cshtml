@@ -30,7 +30,13 @@
                 <div class="collapse navbar-collapse" id="navbarMain">
 
                     <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
 
+                            <a class="nav-link" asp-controller="Teams" asp-action="Index">Equipos</a>
+
+                        </li>
+
+  
                         <li class="nav-item">
 
                             <a class="nav-link" asp-controller="Home" asp-action="Index">Inicio</a>
@@ -54,6 +60,19 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            @if (TempData["Success"] is string message)
+
+            {
+
+                <div class="alert alert-success alert-dismissible fade show">
+
+                    ✅ @message
+
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+
+                </div>
+
+            }
             @RenderBody()
         </main>
     </div>
