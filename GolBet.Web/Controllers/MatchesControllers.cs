@@ -5,6 +5,9 @@ using GolBet.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using GolBet.Services.DTOs;
+using Microsoft.AspNetCore.Authorization;
+
+using GolBet.Repositories.Data;
 
 namespace GolBet.Web.Controllers;
 
@@ -62,11 +65,11 @@ public class MatchesController : Controller
 
 private readonly ITeamService _teamService;
 
+    [Authorize(Roles = DbSeeder.AdminRole)]
 
+    // GET /Matches/Create 
 
-// GET /Matches/Create 
-
-public async Task<IActionResult> Create()
+    public async Task<IActionResult> Create()
 
 {
 

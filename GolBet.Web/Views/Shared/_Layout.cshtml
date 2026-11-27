@@ -30,11 +30,17 @@
                 <div class="collapse navbar-collapse" id="navbarMain">
 
                     <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
+                        @if (User.IsInRole("Admin"))
 
-                            <a class="nav-link" asp-controller="Teams" asp-action="Index">Equipos</a>
+                        {
 
-                        </li>
+                            <li class="nav-item">
+
+                                <a class="nav-link" asp-controller="Teams" asp-action="Index">Equipos</a>
+
+                            </li>
+
+                        }
 
   
                         <li class="nav-item">
@@ -49,8 +55,8 @@
                         </li>
 
                     </ul>
-
-                    <!-- Aquí irá el enlace a Partidos (Módulo 3) y la sesión (Módulo 7) -->
+                    
+                    <partial name="_LoginPartial" />
 
                 </div>
 
