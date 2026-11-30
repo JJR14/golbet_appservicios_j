@@ -22,6 +22,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
 builder.Services.AddDbContext<AppDbContext>(options =>
 
 
@@ -65,6 +66,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
 
+builder.Services.AddScoped<IBetRepository, BetRepository>();
 
 // Specific repositories 
 
@@ -85,6 +87,8 @@ builder.Services.AddScoped<ITeamService, TeamService>();
 // Business services 
 
 builder.Services.AddScoped<IMatchService, MatchService>();
+
+builder.Services.AddScoped<IBetService, BetService>();
 
 var app = builder.Build();
 
